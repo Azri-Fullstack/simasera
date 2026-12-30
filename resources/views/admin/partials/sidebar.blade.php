@@ -26,6 +26,12 @@
   <span class="nav-icon">▦</span>
   <span>Stok Seragam</span>
 </a>
-<a href="#" class="nav-item"><span class="nav-icon">✓</span><span>Pengambilan Seragam</span></a>
+<a
+  href="{{ route('admin.pengambilan.index') }}"
+  class="nav-item {{ request()->routeIs('admin.pengambilan.*') ? 'is-active' : '' }}"
+>
+  <span class="nav-icon">✓</span>
+  <span>Pengambilan Seragam</span>
+</a>
 <a href="#" class="nav-item"><span class="nav-icon">▤</span><span>Laporan</span></a>
 <a href="#" class="nav-item"><span class="nav-icon">⚙</span><span>Pengaturan</span></a>

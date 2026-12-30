@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\PengambilanController;
 use App\Http\Controllers\Admin\DataMahasiswaController;
 use App\Http\Controllers\Admin\DataSeragamController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -53,6 +54,11 @@ Route::middleware(['auth', 'role:admin,petugas'])
         Route::get('/stok-seragam', [StokSeragamController::class, 'index'])->name('stok.index');
         Route::post('/stok-seragam', [StokSeragamController::class, 'updateStock'])->name('stok.update');
     
-                Route::put('/data-seragam/{id}', [DataSeragamController::class, 'update'])->name('seragam.update');
+        Route::put('/data-seragam/{id}', [DataSeragamController::class, 'update'])->name('seragam.update');
+        
+        Route::get('/pengambilan', [PengambilanController::class, 'index'])->name('pengambilan.index');
+        Route::post('/pengambilan/konfirmasi', [PengambilanController::class, 'confirm'])->name('pengambilan.confirm');
+        Route::patch('/pengambilan/{transaksiId}/batal', [PengambilanController::class, 'cancel'])->name('pengambilan.cancel');
+    
     });
     
